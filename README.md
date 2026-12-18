@@ -17,6 +17,8 @@ Both versions support the same controls and palettes. Use a true-color terminal 
 
 ## Windows
 
+The [WinGet submission](https://github.com/microsoft/winget-pkgs/pull/510348) is pending. Until the package appears in the catalog, use the [Windows release](https://github.com/eternalkenopsia/waves/releases/tag/windows-v1.0.0).
+
 Download `tide.exe` and double-click it. If you chose the ZIP, extract it first.
 
 To choose a palette, open PowerShell or CMD **in the folder containing the executable** and run one of these commands.
@@ -29,6 +31,35 @@ To choose a palette, open PowerShell or CMD **in the folder containing the execu
 If you saved it directly to Downloads, you can start it from anywhere in PowerShell with `& "$HOME\Downloads\tide.exe"`.
 
 ## Linux
+
+### Install with a package manager
+
+Waves provides signed repositories for x86-64 and ARM64. Set up your distribution once with `curl` and administrator access. The [setup script](packaging/setup.sh) checks the signing key against a pinned SHA-256 checksum. The fingerprint is `69B5 EA20 F031 768D D04C 5014 D46F 3FCA B980 049C`.
+
+#### Arch Linux and EndeavourOS
+
+The script adds the Waves key to pacman's trusted keyring and appends a signed repository to `/etc/pacman.conf`. Pacman trusts locally signed keys system-wide. Review the script before granting that trust. Refresh and upgrade your system before the first install.
+
+```sh
+curl -fsSLo waves-setup.sh https://raw.githubusercontent.com/eternalkenopsia/waves/ddd0380c9c881ff343194f77a839a74e2930e811/packaging/setup.sh
+sh waves-setup.sh pacman
+sudo pacman -Syu
+sudo pacman -S waves
+```
+
+#### Debian, Ubuntu and Mint
+
+The script adds the Waves source, scopes its signing key to that source, and refreshes the package index.
+
+```sh
+curl -fsSLo waves-setup.sh https://raw.githubusercontent.com/eternalkenopsia/waves/ddd0380c9c881ff343194f77a839a74e2930e811/packaging/setup.sh
+sh waves-setup.sh apt
+sudo apt install waves
+```
+
+Run `waves` to start. Future installs can use the install command alone while the repository remains configured.
+
+### Download a package manually
 
 Run `uname -m` to check your CPU. Choose **amd64 / x86_64** for Intel or AMD PCs, or **arm64 / aarch64** for 64-bit ARM. Download one matching asset from the Linux release and open a terminal in its folder.
 
