@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 foreach ($arch in 'x86_64','aarch64') {
-    $out = Join-Path $PSScriptRoot "../arch-repo/$arch"
+    $out = Join-Path $PSScriptRoot "../artifacts/repo/arch/$arch"
     $null = New-Item -ItemType Directory -Force $out
-    $pkg = Get-Item "$PSScriptRoot/../dist/waves-1.0.0-1-$arch.pkg.tar.zst"
+    $pkg = Get-Item "$PSScriptRoot/../artifacts/linux/waves-1.0.0-1-$arch.pkg.tar.zst"
     $info = @{}
     tar -xOf $pkg.FullName .PKGINFO | ForEach-Object {
         if ($_ -match '^([a-z]+) = (.*)$') { $info[$Matches[1]] = $Matches[2] }

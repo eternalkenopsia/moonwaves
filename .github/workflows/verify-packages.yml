@@ -1,0 +1,31 @@
+name: Verify signed Linux installs
+on: workflow_dispatch
+permissions: {}
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [debian:stable-slim, archlinux:latest]
+    steps:
+      - name: Install Waves in a clean container
+        run: |
+          set -eu
+          curl -fsSL https://raw.githubusercontent.com/eternalkenopsia/waves/codex/packages/waves.gpg -o waves.gpg
+          echo "86fe532c3eeb5ef66cc827b0063908ae3a0c8a4e79be82457d0eec4e5dfb0694  waves.gpg" | sha256sum -c -
+          docker run --rm -i -v "$PWD/waves.gpg:/waves.gpg:ro" -v /etc/ssl/certs/ca-certificates.crt:/host-ca.pem:ro ${{ matrix.distro }} sh -es <<'TEST'
+          if command -v apt-get >/dev/null; then
+            echo 'deb [signed-by=/waves.gpg] https://raw.githubusercontent.com/eternalkenopsia/waves/codex/packages/apt/ ./' > /etc/apt/sources.list.d/waves.list
+            apt-get -o Acquire::https::CaInfo=/host-ca.pem -o Dir::Etc::sourcelist=sources.list.d/waves.list -o Dir::Etc::sourceparts=- update
+            apt-get -o Acquire::https::CaInfo=/host-ca.pem install -y waves
+          else
+            pacman-key --init
+            pacman-key --add /waves.gpg
+            pacman-key --lsign-key 69B5EA20F031768DD04C5014D46F3FCAB980049C
+            printf '\n[waves-terminal]\nSigLevel = Required\nServer = https://raw.githubusercontent.com/eternalkenopsia/waves/codex/packages/arch/$arch\n' >> /etc/pacman.conf
+            pacman -Sy --noconfirm waves
+          fi
+          waves --version
+          test "$(waves --still | wc -l)" = 28
+          TEST
