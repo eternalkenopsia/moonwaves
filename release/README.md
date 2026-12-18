@@ -1,6 +1,6 @@
 # Publishing releases
 
-Push the repository to GitHub with `.github/workflows/releases.yml` on the default branch. The workflow runs only when requested.
+The [release workflow](../.github/workflows/releases.yml) creates a separate draft for each platform.
 
 1. Open **Actions → Prepare release drafts → Run workflow**.
 2. Select the branch and choose **both**. Choose a single platform if you only need one draft.
@@ -11,7 +11,7 @@ Push the repository to GitHub with `.github/workflows/releases.yml` on the defau
 | Windows - Tide v1.0.0 | `windows-v1.0.0` | `tide.exe`, portable ZIP, SHA256SUMS |
 | Linux - Waves v1.0.0 | `linux-v1.0.0` | DEB, RPM, Arch packages and binaries for both architectures, SHA256SUMS |
 
-GitHub also displays its own source archives for each tag. Both tags point at the same source tree. Only the uploaded builds are platform-specific.
+Both tags point to the same commit. GitHub attaches a source archive to each release.
 
 ## Local packaging
 
@@ -25,3 +25,9 @@ Run from the root with PowerShell 7.4 or newer. The Windows build uses the .NET 
 Local builds write to `artifacts/windows/` and `artifacts/linux/`. These folders are ignored by Git. To upload manually, create each tag in the table, copy the corresponding notes from this folder, and attach the files from the matching output directory.
 
 Before a new version, update the version in the packaging script, Linux package metadata, CLI version, release notes, and documentation. Use a new tag for each published version.
+
+## Linux repositories
+
+The `packages` branch serves the signed APT and pacman repositories. Keep the signing key outside Git. To update the indexes, check out that branch in `artifacts/repo`, put the published Linux assets and checksums in `artifacts/linux`, and run `./release/sign-linux.ps1` on the signing machine. Review the generated files before pushing the package branch.
+
+Run **Verify signed Linux installs** after publishing. It checks installation and migration on Debian and Arch Linux.

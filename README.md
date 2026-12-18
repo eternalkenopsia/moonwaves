@@ -1,47 +1,34 @@
 # Waves
 
-Five layers of ASCII waves roll beneath a crescent moon. Change the palette, raise the swell, or hide the sky while the animation runs.
+An animated ASCII ocean for Linux and Windows. Press `C` to change the colors or `S` to hide the sky.
 
-![Animated ASCII waves in the lagoon palette](tide.gif)
+![Five layers of turquoise ASCII waves beneath a crescent moon](tide.gif)
 
-## Downloads
-
-Open [**Releases**](https://github.com/eternalkenopsia/waves/releases) on the GitHub repository and choose the entry for your operating system. Expand **Assets** to find the files below.
-
-| Release | Download | Run |
-| --- | --- | --- |
-| [Windows · Tide](#windows) | `tide.exe` or the portable ZIP | `.\tide.exe` |
-| [Linux · Waves](#linux) | A distro package or standalone binary | `waves` |
-
-Both versions support the same controls and palettes. Use a true-color terminal for the full gradient.
+[Linux](#linux) · [Windows](#windows) · [Controls](#controls) · [Build from source](#build-from-source)
 
 ## Windows
 
-The [WinGet submission](https://github.com/microsoft/winget-pkgs/pull/510348) is pending. Until the package appears in the catalog, use the [Windows release](https://github.com/eternalkenopsia/waves/releases/tag/windows-v1.0.0).
-
-Download `tide.exe` and double-click it. If you chose the ZIP, extract it first.
-
-To choose a palette, open PowerShell or CMD **in the folder containing the executable** and run one of these commands.
+[Download tide.exe](https://github.com/eternalkenopsia/waves/releases/download/windows-v1.0.0/tide.exe) or get the [portable ZIP](https://github.com/eternalkenopsia/waves/releases/tag/windows-v1.0.0). Double-click the executable, or run it from its folder in PowerShell or CMD.
 
 ```powershell
 .\tide.exe
 .\tide.exe violet --plain
 ```
 
-If you saved it directly to Downloads, you can start it from anywhere in PowerShell with `& "$HOME\Downloads\tide.exe"`.
-
 ## Linux
 
 ### Install with a package manager
 
-Waves provides signed repositories for x86-64 and ARM64. Set up your distribution once with `curl` and administrator access. The [setup script](packaging/setup.sh) checks the signing key against a pinned SHA-256 checksum. The fingerprint is `69B5 EA20 F031 768D D04C 5014 D46F 3FCA B980 049C`.
+The signed repositories support x86-64 and ARM64. Setup requires `curl` and administrator access. If you already use an earlier Waves repository, rerun setup once to update its address.
+
+The [setup script](packaging/setup.sh) checks the signing key against a pinned SHA-256 checksum. The key fingerprint is `69B5 EA20 F031 768D D04C 5014 D46F 3FCA B980 049C`.
 
 #### Arch Linux and EndeavourOS
 
 The script adds the Waves key to pacman's trusted keyring and appends a signed repository to `/etc/pacman.conf`. Pacman trusts locally signed keys system-wide. Review the script before granting that trust. Refresh and upgrade your system before the first install.
 
 ```sh
-curl -fsSLo waves-setup.sh https://raw.githubusercontent.com/eternalkenopsia/waves/ddd0380c9c881ff343194f77a839a74e2930e811/packaging/setup.sh
+curl -fsSLo waves-setup.sh https://raw.githubusercontent.com/eternalkenopsia/waves/7e1811abf449e718c1d8157f8806d1ce863d6944/packaging/setup.sh
 sh waves-setup.sh pacman
 sudo pacman -Syu
 sudo pacman -S waves
@@ -52,16 +39,16 @@ sudo pacman -S waves
 The script adds the Waves source, scopes its signing key to that source, and refreshes the package index.
 
 ```sh
-curl -fsSLo waves-setup.sh https://raw.githubusercontent.com/eternalkenopsia/waves/ddd0380c9c881ff343194f77a839a74e2930e811/packaging/setup.sh
+curl -fsSLo waves-setup.sh https://raw.githubusercontent.com/eternalkenopsia/waves/7e1811abf449e718c1d8157f8806d1ce863d6944/packaging/setup.sh
 sh waves-setup.sh apt
 sudo apt install waves
 ```
 
-Run `waves` to start. Future installs can use the install command alone while the repository remains configured.
+Run `waves` to start.
 
 ### Download a package manually
 
-Run `uname -m` to check your CPU. Choose **amd64 / x86_64** for Intel or AMD PCs, or **arm64 / aarch64** for 64-bit ARM. Download one matching asset from the Linux release and open a terminal in its folder.
+Run `uname -m` to check your CPU. Choose **amd64 / x86_64** for Intel or AMD PCs, or **arm64 / aarch64** for 64-bit ARM. Download the matching file from the [Linux release](https://github.com/eternalkenopsia/waves/releases/tag/linux-v1.0.0) and open a terminal in its folder.
 
 | Distribution | Download | Install |
 | --- | --- | --- |
@@ -72,7 +59,7 @@ Run `uname -m` to check your CPU. Choose **amd64 / x86_64** for Intel or AMD PCs
 
 The examples use x86-64. For ARM, substitute the exact filename you downloaded. Arch users should use `pacman -U` for the local package. The AUR package named `waves` is an unrelated project.
 
-After installation, run from any directory.
+Try a different palette in a true-color terminal.
 
 ```sh
 waves
@@ -94,7 +81,7 @@ Pass a palette name at startup. Add `--plain` for waves only, `--still` for one 
 
 ## Build from source
 
-Install Git and sign in to a GitHub account with access to this repository. Clone the source on the platform you want to build for.
+Clone the repository with Git.
 
 ```sh
 git clone https://github.com/eternalkenopsia/waves.git
