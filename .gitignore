@@ -1,0 +1,8 @@
+*.exe
+*.zip
+/check.png
+/dist/
+/arch-repo/
+/linux/build/
+/linux/waves
+/artifacts/

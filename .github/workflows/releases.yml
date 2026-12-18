@@ -1,0 +1,45 @@
+name: Prepare release drafts
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which releases should be drafted?
+        type: choice
+        options: [both, windows, linux]
+        default: both
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    if: inputs.platform != 'linux'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Tide and draft the Windows release
+        shell: pwsh
+        run: ./release/package.ps1 -Platform windows -Draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  linux:
+    if: inputs.platform != 'windows'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Test Waves and install nFPM
+        working-directory: linux
+        run: |
+          go test ./...
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.2
+      - name: Package Waves and draft the Linux release
+        shell: pwsh
+        run: ./release/package.ps1 -Platform linux -Draft
+        env:
+          GH_TOKEN: ${{ github.token }}
