@@ -1,0 +1,23 @@
+Package: moonwaves
+Version: 1.0.0-1
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Moonwaves maintainers
+Installed-Size: 1632
+Description: Animated ASCII ocean with interactive colors, speed and wave height
+Filename: moonwaves_1.0.0-1_amd64.deb
+Size: 771270
+SHA256: c807a67aa93ad15530a6d3873808e776df7d7e486751c541b82a9d2b7e7856bc
+
+Package: moonwaves
+Version: 1.0.0-1
+Section: utils
+Priority: optional
+Architecture: arm64
+Maintainer: Moonwaves maintainers
+Installed-Size: 1664
+Description: Animated ASCII ocean with interactive colors, speed and wave height
+Filename: moonwaves_1.0.0-1_arm64.deb
+Size: 705784
+SHA256: b5323ccf95ae6e9f5c83b570f908469a5196645521eace1fb26933943857c444
