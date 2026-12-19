@@ -20,13 +20,13 @@ jobs:
             apt-get install -y --no-install-recommends curl ca-certificates
             sh /setup.sh apt
             sh /setup.sh apt
-            grep -F '/waves/moonwaves-packages/apt/' /etc/apt/sources.list.d/moonwaves-terminal.list
+            grep -F '/moonwaves/package-index/apt/' /etc/apt/sources.list.d/moonwaves-terminal.list
             apt install -y moonwaves
           else
             pacman-key --init
             sh /setup.sh pacman
             sh /setup.sh pacman
-            grep -F '/waves/moonwaves-packages/arch/' /etc/pacman.conf
+            grep -F '/moonwaves/package-index/arch/' /etc/pacman.conf
             pacman -Sy
             pacman -S --noconfirm moonwaves
           fi

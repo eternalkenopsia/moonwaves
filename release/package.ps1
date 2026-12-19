@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $Platform = $Platform.ToLowerInvariant()
 Set-Location (Split-Path $PSScriptRoot)
-$version = '1.1.0'
+$version = '1.0.0'
 $out = New-Item -ItemType Directory -Force "artifacts/$Platform"
 $notes = "release/$Platform.md"
 if ($Platform -eq 'windows') {
@@ -39,5 +39,5 @@ $lines = foreach ($asset in $assets) {
 [IO.File]::WriteAllText($sums, ($lines -join "`n") + "`n")
 if ($Draft) {
     $commit = git rev-parse HEAD
-    gh release create "$Platform-v$version" --draft --target $commit --title $title --notes-file $notes @assets $sums
+    gh release create "moonwaves-$Platform-v$version" --draft --target $commit --title $title --notes-file $notes @assets $sums
 }

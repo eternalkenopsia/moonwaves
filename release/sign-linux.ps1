@@ -14,9 +14,9 @@ foreach ($line in Get-Content artifacts/linux/SHA256SUMS) {
     if ((Get-FileHash "artifacts/linux/$file").Hash -ne $expected) { throw "Invalid checksum for $file" }
 }
 & ./linux/arch-repo.ps1
-$null=New-Item -ItemType Directory -Force artifacts/moon-repo/apt
-foreach($file in Get-ChildItem artifacts/linux/*.deb) {Copy-Item $file artifacts/moon-repo/apt}
-Set-Location artifacts/moon-repo
+$null=New-Item -ItemType Directory -Force artifacts/package-index/apt
+foreach($file in Get-ChildItem artifacts/linux/moonwaves_1.0.0-1_*.deb) {Copy-Item $file artifacts/package-index/apt}
+Set-Location artifacts/package-index
 & $gpg --homedir $keyHome --batch --yes --output moonwaves.gpg --export $fp
 $items=Get-ChildItem arch -Recurse -File | Where-Object Extension -in '.db','.files','.zst'
 if ($items.Count -ne 6) {throw 'Expected two Arch packages and four databases'}

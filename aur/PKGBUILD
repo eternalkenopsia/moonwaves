@@ -1,12 +1,12 @@
 pkgname=moonwaves
-pkgver=1.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Animated ASCII ocean for the terminal'
 arch=('x86_64' 'aarch64')
-url='https://github.com/eternalkenopsia/waves'
+url='https://github.com/eternalkenopsia/moonwaves'
 license=('custom:Proprietary')
 makedepends=('go>=1.22' 'git')
-source=("moonwaves::git+https://github.com/eternalkenopsia/waves.git#tag=linux-v${pkgver}")
+source=("moonwaves::git+https://github.com/eternalkenopsia/moonwaves.git#tag=moonwaves-linux-v${pkgver}")
 sha256sums=('SKIP')
 
 build() {

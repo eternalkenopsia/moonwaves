@@ -1,6 +1,6 @@
 ## Windows · Moonwaves
 
-Download **moonwaves.exe** to run directly, or extract **Moonwaves-Windows-1.1.0.zip** for the executable and this guide. Open the download folder in Windows Terminal and run
+Download **moonwaves.exe** to run directly, or extract **Moonwaves-Windows-1.0.0.zip** for the executable and this guide. Open the download folder in Windows Terminal and run
 
 ```powershell
 .\moonwaves.exe violet --plain

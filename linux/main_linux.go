@@ -143,7 +143,7 @@ func main() {
 			fmt.Println(usage)
 			return
 		case "--version":
-			fmt.Println("moonwaves 1.1.0")
+			fmt.Println("moonwaves 1.0.0")
 			return
 		case "--plain":
 			s.sky = false
