@@ -12,26 +12,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install Waves in a clean container
+      - name: Install Moonwaves in a clean container
         run: |
           docker run --rm -i -v "$PWD/packaging/setup.sh:/setup.sh:ro" ${{ matrix.distro }} sh -es <<'TEST'
           if command -v apt-get >/dev/null; then
             apt-get update
             apt-get install -y --no-install-recommends curl ca-certificates
             sh /setup.sh apt
-            sed -i 's|/waves/packages/|/waves/legacy/packages/|' /etc/apt/sources.list.d/waves-terminal.list
+            sed -i 's|/waves/moonwaves-packages/|/waves/legacy/moonwaves-packages/|' /etc/apt/sources.list.d/moonwaves-terminal.list
             sh /setup.sh apt
-            grep -F '/waves/packages/apt/' /etc/apt/sources.list.d/waves-terminal.list
-            apt install -y waves
+            grep -F '/waves/moonwaves-packages/apt/' /etc/apt/sources.list.d/moonwaves-terminal.list
+            apt install -y moonwaves
           else
             pacman-key --init
             sh /setup.sh pacman
-            sed -i 's|/waves/packages/|/waves/legacy/packages/|' /etc/pacman.conf
+            sed -i 's|/waves/moonwaves-packages/|/waves/legacy/moonwaves-packages/|' /etc/pacman.conf
             sh /setup.sh pacman
-            grep -F '/waves/packages/arch/' /etc/pacman.conf
+            grep -F '/waves/moonwaves-packages/arch/' /etc/pacman.conf
             pacman -Sy
-            pacman -S --noconfirm waves
+            pacman -S --noconfirm moonwaves
           fi
-          waves --version
-          test "$(waves --still | wc -l)" = 28
+          moonwaves --version
+          test "$(moonwaves --still | wc -l)" = 28
           TEST

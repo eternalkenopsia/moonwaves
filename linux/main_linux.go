@@ -10,7 +10,7 @@ import (
 	"unsafe"
 )
 
-const usage = "waves [lagoon|violet|ember|mint|mono] [--plain] [--still]\nC colors   S sky   +/- speed   Up/Down height   Space pause   Q quit"
+const usage = "moonwaves [lagoon|violet|ember|mint|mono] [--plain] [--still]\nC colors   S sky   +/- speed   Up/Down height   Space pause   Q quit"
 
 func ioctl(fd, code uintptr, ptr unsafe.Pointer) error {
 	_, _, errno := syscall.Syscall(syscall.SYS_IOCTL, fd, code, uintptr(ptr))
@@ -143,7 +143,7 @@ func main() {
 			fmt.Println(usage)
 			return
 		case "--version":
-			fmt.Println("waves 1.0.0")
+			fmt.Println("moonwaves 1.1.0")
 			return
 		case "--plain":
 			s.sky = false
@@ -162,7 +162,7 @@ func main() {
 		return
 	}
 	if err := run(s); err != nil {
-		fmt.Fprintln(os.Stderr, "waves:", err)
+		fmt.Fprintln(os.Stderr, "moonwaves:", err)
 		os.Exit(1)
 	}
 }

@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-public static class Tide
+public static class Moonwaves
 {
     static readonly string[] names = { "lagoon", "violet", "ember", "mint", "mono" };
     static readonly string[] palettes = {

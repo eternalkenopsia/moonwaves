@@ -8,8 +8,8 @@ The [release workflow](../.github/workflows/releases.yml) creates a separate dra
 
 | Draft title | Tag | Uploaded assets |
 | --- | --- | --- |
-| Windows - Tide v1.0.0 | `windows-v1.0.0` | `tide.exe`, portable ZIP, SHA256SUMS |
-| Linux - Waves v1.0.0 | `linux-v1.0.0` | DEB, RPM, Arch packages and binaries for both architectures, SHA256SUMS |
+| Windows - Moonwaves v1.0.0 | `windows-v1.0.0` | `moonwaves.exe`, portable ZIP, SHA256SUMS |
+| Linux - Moonwaves v1.0.0 | `linux-v1.0.0` | DEB, RPM, Arch packages and binaries for both architectures, SHA256SUMS |
 
 Both tags point to the same commit. GitHub attaches a source archive to each release.
 
@@ -28,6 +28,6 @@ Before a new version, update the version in the packaging script, Linux package 
 
 ## Linux repositories
 
-The `packages` branch serves the signed APT and pacman repositories. Keep the signing key outside Git. To update the indexes, check out that branch in `artifacts/repo`, put the published Linux assets and checksums in `artifacts/linux`, and run `./release/sign-linux.ps1` on the signing machine. Review the generated files before pushing the package branch.
+The `moonwaves-packages` branch serves the signed APT and pacman repositories. Keep the signing key outside Git. To update the indexes, check out that branch in `artifacts/repo`, put the published Linux assets and checksums in `artifacts/linux`, and run `./release/sign-linux.ps1` on the signing machine. Review the generated files before pushing the package branch.
 
 Run **Verify signed Linux installs** after publishing. It checks installation and migration on Debian and Arch Linux.

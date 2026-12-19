@@ -7,7 +7,7 @@ class Render {
  static void Main(){
  int w=116,h=32;
  var c=new char[w*h]; var b=new byte[w*h];
- var colors=Array.ConvertAll(Tide.Colors(0),s=>new SolidBrush(ColorTranslator.FromHtml("#"+s)));
+ var colors=Array.ConvertAll(Moonwaves.Colors(0),s=>new SolidBrush(ColorTranslator.FromHtml("#"+s)));
  var font=new Font("Consolas",14,FontStyle.Bold,GraphicsUnit.Pixel);
  var img=new Bitmap(w*8,h*16);
  var g=Graphics.FromImage(img);
@@ -19,9 +19,9 @@ class Render {
  var rect=new Rectangle(0,0,img.Width,img.Height);
  var pixels=new byte[img.Width*img.Height*4];var ids=new byte[pixels.Length/4];
  g.TextRenderingHint=TextRenderingHint.SingleBitPerPixelGridFit;
- using(var file=new BinaryWriter(File.Create("tide.gif"))){
+ using(var file=new BinaryWriter(File.Create("moonwaves.gif"))){
  for(int n=0;n<80;n++){
- Tide.Draw(c,b,w,h,n*.08,1,true);
+ Moonwaves.Draw(c,b,w,h,n*.08,1,true);
  g.Clear(colors[0].Color);
  for(int i=0;i<c.Length;i++) if(c[i]!=' ')g.DrawString(c[i].ToString(),font,colors[b[i]],i%w*8-2,i/w*16-1);
  if(n==0)img.Save("check.png",ImageFormat.Png);

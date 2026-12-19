@@ -14,10 +14,10 @@ foreach ($line in Get-Content artifacts/linux/SHA256SUMS) {
     if ((Get-FileHash "artifacts/linux/$file").Hash -ne $expected) { throw "Invalid checksum for $file" }
 }
 & ./linux/arch-repo.ps1
-$null=New-Item -ItemType Directory -Force artifacts/repo/apt
-foreach($file in Get-ChildItem artifacts/linux/*.deb) {Copy-Item $file artifacts/repo/apt}
-Set-Location artifacts/repo
-& $gpg --homedir $keyHome --batch --yes --output waves.gpg --export $fp
+$null=New-Item -ItemType Directory -Force artifacts/moon-repo/apt
+foreach($file in Get-ChildItem artifacts/linux/*.deb) {Copy-Item $file artifacts/moon-repo/apt}
+Set-Location artifacts/moon-repo
+& $gpg --homedir $keyHome --batch --yes --output moonwaves.gpg --export $fp
 $items=Get-ChildItem arch -Recurse -File | Where-Object Extension -in '.db','.files','.zst'
 if ($items.Count -ne 6) {throw 'Expected two Arch packages and four databases'}
 foreach ($item in $items) {
@@ -32,7 +32,7 @@ $paragraphs=foreach($pkg in Get-ChildItem *.deb) {
 }
 Set-Content Packages ($paragraphs -join "`n") -NoNewline -Encoding ascii
 & "$bin\gzip.exe" -cn Packages > Packages.gz
-$meta=@("Origin: Waves","Label: Waves","Date: $([datetime]::UtcNow.ToString('r'))","Architectures: amd64 arm64","SHA256:")
+$meta=@("Origin: Moonwaves","Label: Moonwaves","Date: $([datetime]::UtcNow.ToString('r'))","Architectures: amd64 arm64","SHA256:")
 foreach ($file in Get-Item Packages,Packages.gz) {
     $meta+=" $((Get-FileHash $file).Hash.ToLowerInvariant()) $($file.Length) $($file.Name)"
 }

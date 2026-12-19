@@ -1,14 +1,14 @@
-name: waves
+name: moonwaves
 arch: "${GOARCH}"
 platform: linux
-version: 1.0.0
+version: 1.1.0
 release: 1
-maintainer: Waves maintainers
+maintainer: Moonwaves maintainers
 description: Animated ASCII ocean with interactive colors, speed and wave height
 section: utils
 priority: optional
 contents:
-  - src: build/waves
-    dst: /usr/bin/waves
+  - src: build/moonwaves
+    dst: /usr/bin/moonwaves
     file_info:
       mode: 0755
