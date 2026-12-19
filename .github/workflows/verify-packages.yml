@@ -19,14 +19,12 @@ jobs:
             apt-get update
             apt-get install -y --no-install-recommends curl ca-certificates
             sh /setup.sh apt
-            sed -i 's|/waves/moonwaves-packages/|/waves/legacy/moonwaves-packages/|' /etc/apt/sources.list.d/moonwaves-terminal.list
             sh /setup.sh apt
             grep -F '/waves/moonwaves-packages/apt/' /etc/apt/sources.list.d/moonwaves-terminal.list
             apt install -y moonwaves
           else
             pacman-key --init
             sh /setup.sh pacman
-            sed -i 's|/waves/moonwaves-packages/|/waves/legacy/moonwaves-packages/|' /etc/pacman.conf
             sh /setup.sh pacman
             grep -F '/waves/moonwaves-packages/arch/' /etc/pacman.conf
             pacman -Sy
